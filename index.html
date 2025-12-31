@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <meta charset="UTF-8">
+  <title>Nmap MindMap</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Nmap Command Builder</h1>
+
+<label>Target:</label>
+<input type="text" id="target" placeholder="192.168.1.1 / scanme.nmap.org">
+
+
+<h2>Quick Scan Profiles (Beginner Friendly)</h2>
+
+<button onclick="applyCombo('basic')">🔍 Basic Host Discovery</button>
+<button onclick="applyCombo('quick')">⚡ Quick Port Scan</button>
+<button onclick="applyCombo('service')">🛠️ Service Detection Scan</button>
+<button onclick="applyCombo('full')">🔎 Full TCP Scan</button>
+<button onclick="applyCombo('stealth')">🕵️ Stealth Scan</button>
+
+<hr>
+<h2>Advanced Quick Scan Profiles</h2>
+
+<button onclick="applyAdvancedCombo('deep_enum')">🧠 Deep Enumeration</button>
+<button onclick="applyAdvancedCombo('vuln_scan')">🚨 Vulnerability Scan</button>
+<button onclick="applyAdvancedCombo('stealth_adv')">👤 Advanced Stealth Scan</button>
+<button onclick="applyAdvancedCombo('full_aggressive')">🔥 Full Aggressive Scan</button>
+<button onclick="applyAdvancedCombo('report_ready')">📄 Report-Ready Scan</button>
+
+<hr>
+<h2>More Quick Scan Profiles</h2>
+
+<!-- Intermediate -->
+<button onclick="applyExtraCombo('web_enum')">🌐 Web Server Enumeration</button>
+<button onclick="applyExtraCombo('internal_fast')">🏢 Internal Network Fast Scan</button>
+<button onclick="applyExtraCombo('safe_vuln')">🛡️ Safe Vulnerability Check</button>
+
+<!-- Special Purpose -->
+<button onclick="applyExtraCombo('udp_basic')">📡 Basic UDP Scan</button>
+<button onclick="applyExtraCombo('firewall_detect')">🧱 Firewall Detection Scan</button>
+<button onclick="applyExtraCombo('forensics_light')">🔍 Forensics-Friendly Scan</button>
+
+<hr>
+<div id="scanWhy" style="display:none;">
+  <h3>Why use this scan?</h3>
+  <p id="scanWhyText"></p>
+</div>
+
+<p id="modeInfo" style="color:#facc15; font-weight:bold;"></p>
+
+<button id="manualModeBtn" style="display:none;">
+  🔁 Switch to Manual Mode
+</button>
+
+<hr>
+
+<div id="manualSection">
+
+<h2>Host Discovery</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-sn"
+         data-desc="Performs a ping-only scan to identify live hosts without scanning ports."
+         data-role="soc">
+  Ping Scan (No port scan)
+</label><br>
+
+<label>
+  <input type="checkbox"
+         data-flag="-Pn"
+         data-desc="Skips host discovery for firewalled or ICMP-blocked environments."
+         data-role="pentest,redteam">
+  Skip Host Discovery
+</label>
+
+
+<hr>
+
+<h2>Scan Techniques</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-sS"
+         data-desc="TCP SYN stealth scan commonly used in penetration testing."
+         data-role="pentest,redteam">
+  TCP SYN Scan (Stealth)
+</label><br>
+
+<label>
+  <input type="checkbox"
+         data-flag="-sU"
+         data-desc="UDP scan for services like DNS, SNMP, and NTP."
+         data-role="">
+  UDP Scan
+</label>
+
+
+
+
+
+<hr>
+
+<h2>Port Selection</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="--top-ports 1000"
+         data-desc="Scans the most common ports to quickly identify exposed services."
+         data-role="pentest">
+  Top 1000 Ports
+</label><br>
+
+<label>
+  <input type="checkbox"
+         data-flag="-p-"
+         data-desc="Scans all 65,535 ports for deep assessments."
+         data-role="redteam">
+  All Ports (1–65535)
+</label>
+
+<hr>
+<hr>
+<h2>Service & Version Detection</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-sV"
+         data-desc="Performs service and version detection to identify running applications and their versions. Critical for vulnerability mapping."
+         data-role="pentest,redteam">
+  Service Version Detection (-sV)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="--version-intensity 9"
+         data-desc="Uses aggressive probing to identify exact service versions. Useful during deep assessments."
+         data-role="">
+  Aggressive Version Intensity
+</label>
+<hr>
+<hr>
+<h2>OS Detection</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-O"
+         data-desc="Attempts to identify the target operating system using TCP/IP fingerprinting."
+         data-role="pentest,redteam">
+  OS Detection (-O)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="-A"
+         data-desc="Enables OS detection, version detection, script scanning, and traceroute. Very noisy and used only in labs or authorized environments."
+         data-role="">
+  Aggressive Scan (-A)
+</label>
+
+<hr>
+<hr>
+<h2>NSE Script Scanning</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-sC"
+         data-desc="Runs default safe NSE scripts for discovery and basic vulnerability checks."
+         data-role="pentest,soc">
+  Default Scripts (-sC)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="--script vuln"
+         data-desc="Runs vulnerability detection scripts to identify known security issues."
+         data-role="pentest,redteam">
+  Vulnerability Scripts (--script vuln)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="--script auth"
+         data-desc="Runs authentication-related scripts to test login mechanisms and weak credentials."
+         data-role="pentest">
+  Authentication Scripts (--script auth)
+</label>
+
+<hr>
+<hr>
+<h2>Timing & Performance</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-T2"
+         data-desc="Slow and stealthy scan timing to reduce detection by IDS/IPS systems."
+         data-role="redteam">
+  Timing Template T2 (Stealthy)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="-T4"
+         data-desc="Fast scan timing used in internal networks and labs."
+         data-role="soc,pentest">
+  Timing Template T4 (Fast)
+</label>
+
+<hr>
+<hr>
+<h2>Firewall / IDS Evasion</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-f"
+         data-desc="Fragments packets to evade basic packet inspection firewalls."
+         data-role="redteam">
+  Fragment Packets (-f)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="--source-port 53"
+         data-desc="Uses source port 53 to bypass poorly configured firewall rules."
+         data-role="redteam">
+  Source Port 53 Bypass
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="-D RND:5"
+         data-desc="Uses decoy IP addresses to obscure the true source of the scan."
+         data-role="redteam">
+  Decoy Scan (-D)
+</label>
+
+<hr>
+<hr>
+<h2>Output & Reporting</h2>
+
+<label>
+  <input type="checkbox"
+         data-flag="-oN scan.txt"
+         data-desc="Outputs scan results in normal format to a text file."
+         data-role="">
+  Normal Output (-oN)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="-oX scan.xml"
+         data-desc="Outputs scan results in XML format for import into other tools."
+         data-role="">
+  XML Output (-oX)
+</label>
+
+<label>
+  <input type="checkbox"
+         data-flag="--open"
+         data-desc="Displays only open ports, reducing noise in scan results."
+         data-role="soc,pentest">
+  Show Only Open Ports
+</label>
+</div>
+
+<hr>
+<p id="warning" style="color:red; font-weight:bold;"></p>
+
+<button id="generate" disabled>Generate Nmap Command</button>
+
+
+<h3>Generated Command</h3>
+<pre id="output"></pre>
+
+<button id="copyCommand" disabled>📋 Copy Command</button>
+<span id="copyStatus" style="margin-left:10px;"></span>
+
+<h3>Explanation</h3>
+<ul id="explanation"></ul>
+
+<script src="app.js"></script>
+</body>
+</html>
