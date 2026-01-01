@@ -1,18 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://d3js.org/d3.v7.min.js"></script>
   <meta charset="UTF-8">
-  <title>Nmap MindMap</title>
+  <title>Nmap Command Builder</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+<!-- ===============================
+     LEGAL DISCLAIMER
+     =============================== -->
+<div id="disclaimer" class="disclaimer">
+  <strong>⚠️ Legal Notice</strong><br>
+  This tool is for <b>authorized security testing and educational use only</b>.
+  You must own the target system or have explicit written permission.
+  Unauthorized scanning may be illegal.
+  <br><br>
+  <label>
+    <input type="checkbox" id="acceptDisclaimer">
+    I understand and accept responsibility.
+  </label>
+</div>
 
 <h1>Nmap Command Builder</h1>
 
-<label>Target:</label>
+<label><strong>Target:</strong></label>
 <input type="text" id="target" placeholder="192.168.1.1 / scanme.nmap.org">
 
+<hr>
+<!---->
+<!-- ===============================
+     SMART RECOMMENDATIONS (PHASE 2.2)
+     =============================== -->
+<div id="recommendationBox" style="display:none;">
+  <h3>🧠 Professional Recommendations</h3>
+  <ul id="recommendationList"></ul>
+</div>
+
+<!--Intent Box (HTML-->
+<div id="intentBox" class="intent-box" style="display:none;">
+  <strong>Detected Scan Intent:</strong>
+  <span id="intentLabel"></span>
+</div>
+<!---->
+<div id="mentorBox" class="mentor-box" style="display:none;">
+  <h3>🧠 Scan Mentor Insight</h3>
+  <p id="mentorText"></p>
+</div>
+<!---->
+<!---->
+<div id="nextStepsBox" class="mentor-box" style="display:none;">
+  <h3>🧭 Professional Next Steps</h3>
+  <ul id="nextStepsList"></ul>
+</div>
+<!---->
+
+<!-- ===============================
+     QUICK SCAN PROFILES
+     =============================== -->
 
 <h2>Quick Scan Profiles (Beginner Friendly)</h2>
 
@@ -23,6 +69,7 @@
 <button onclick="applyCombo('stealth')">🕵️ Stealth Scan</button>
 
 <hr>
+
 <h2>Advanced Quick Scan Profiles</h2>
 
 <button onclick="applyAdvancedCombo('deep_enum')">🧠 Deep Enumeration</button>
@@ -32,19 +79,22 @@
 <button onclick="applyAdvancedCombo('report_ready')">📄 Report-Ready Scan</button>
 
 <hr>
+
 <h2>More Quick Scan Profiles</h2>
 
-<!-- Intermediate -->
 <button onclick="applyExtraCombo('web_enum')">🌐 Web Server Enumeration</button>
 <button onclick="applyExtraCombo('internal_fast')">🏢 Internal Network Fast Scan</button>
 <button onclick="applyExtraCombo('safe_vuln')">🛡️ Safe Vulnerability Check</button>
 
-<!-- Special Purpose -->
 <button onclick="applyExtraCombo('udp_basic')">📡 Basic UDP Scan</button>
 <button onclick="applyExtraCombo('firewall_detect')">🧱 Firewall Detection Scan</button>
 <button onclick="applyExtraCombo('forensics_light')">🔍 Forensics-Friendly Scan</button>
 
 <hr>
+
+<!-- ===============================
+     WHY USE THIS SCAN
+     =============================== -->
 <div id="scanWhy" style="display:none;">
   <h3>Why use this scan?</h3>
   <p id="scanWhyText"></p>
@@ -58,6 +108,9 @@
 
 <hr>
 
+<!-- ===============================
+     MANUAL MODE SECTION
+     =============================== -->
 <div id="manualSection">
 
 <h2>Host Discovery</h2>
@@ -65,19 +118,16 @@
 <label>
   <input type="checkbox"
          data-flag="-sn"
-         data-desc="Performs a ping-only scan to identify live hosts without scanning ports."
-         data-role="soc">
+         data-desc="Ping-only scan to identify live hosts without scanning ports.">
   Ping Scan (No port scan)
 </label><br>
 
 <label>
   <input type="checkbox"
          data-flag="-Pn"
-         data-desc="Skips host discovery for firewalled or ICMP-blocked environments."
-         data-role="pentest,redteam">
+         data-desc="Skips host discovery for firewalled or ICMP-blocked environments.">
   Skip Host Discovery
 </label>
-
 
 <hr>
 
@@ -86,22 +136,16 @@
 <label>
   <input type="checkbox"
          data-flag="-sS"
-         data-desc="TCP SYN stealth scan commonly used in penetration testing."
-         data-role="pentest,redteam">
+         data-desc="TCP SYN stealth scan commonly used in penetration testing.">
   TCP SYN Scan (Stealth)
 </label><br>
 
 <label>
   <input type="checkbox"
          data-flag="-sU"
-         data-desc="UDP scan for services like DNS, SNMP, and NTP."
-         data-role="">
+         data-desc="UDP scan for services like DNS, SNMP, and NTP.">
   UDP Scan
 </label>
-
-
-
-
 
 <hr>
 
@@ -110,171 +154,172 @@
 <label>
   <input type="checkbox"
          data-flag="--top-ports 1000"
-         data-desc="Scans the most common ports to quickly identify exposed services."
-         data-role="pentest">
+         data-desc="Scans the most common ports to quickly identify exposed services.">
   Top 1000 Ports
 </label><br>
 
 <label>
   <input type="checkbox"
          data-flag="-p-"
-         data-desc="Scans all 65,535 ports for deep assessments."
-         data-role="redteam">
+         data-desc="Scans all 65,535 ports for deep assessments.">
   All Ports (1–65535)
 </label>
 
 <hr>
-<hr>
+
 <h2>Service & Version Detection</h2>
 
 <label>
   <input type="checkbox"
          data-flag="-sV"
-         data-desc="Performs service and version detection to identify running applications and their versions. Critical for vulnerability mapping."
-         data-role="pentest,redteam">
+         data-desc="Identifies running services and their versions.">
   Service Version Detection (-sV)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="--version-intensity 9"
-         data-desc="Uses aggressive probing to identify exact service versions. Useful during deep assessments."
-         data-role="">
+         data-desc="Aggressive probing to identify exact service versions.">
   Aggressive Version Intensity
 </label>
+
 <hr>
-<hr>
+
 <h2>OS Detection</h2>
 
 <label>
   <input type="checkbox"
          data-flag="-O"
-         data-desc="Attempts to identify the target operating system using TCP/IP fingerprinting."
-         data-role="pentest,redteam">
+         data-desc="Identifies the target operating system using TCP/IP fingerprinting.">
   OS Detection (-O)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="-A"
-         data-desc="Enables OS detection, version detection, script scanning, and traceroute. Very noisy and used only in labs or authorized environments."
-         data-role="">
+         data-desc="Enables OS detection, version detection, scripts, and traceroute.">
   Aggressive Scan (-A)
 </label>
 
 <hr>
-<hr>
+
 <h2>NSE Script Scanning</h2>
 
 <label>
   <input type="checkbox"
          data-flag="-sC"
-         data-desc="Runs default safe NSE scripts for discovery and basic vulnerability checks."
-         data-role="pentest,soc">
+         data-desc="Runs default safe NSE scripts.">
   Default Scripts (-sC)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="--script vuln"
-         data-desc="Runs vulnerability detection scripts to identify known security issues."
-         data-role="pentest,redteam">
-  Vulnerability Scripts (--script vuln)
+         data-desc="Runs vulnerability detection scripts.">
+  Vulnerability Scripts
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="--script auth"
-         data-desc="Runs authentication-related scripts to test login mechanisms and weak credentials."
-         data-role="pentest">
-  Authentication Scripts (--script auth)
+         data-desc="Runs authentication testing scripts.">
+  Authentication Scripts
 </label>
 
 <hr>
-<hr>
+
 <h2>Timing & Performance</h2>
 
 <label>
   <input type="checkbox"
          data-flag="-T2"
-         data-desc="Slow and stealthy scan timing to reduce detection by IDS/IPS systems."
-         data-role="redteam">
+         data-desc="Slow and stealthy scan timing.">
   Timing Template T2 (Stealthy)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="-T4"
-         data-desc="Fast scan timing used in internal networks and labs."
-         data-role="soc,pentest">
+         data-desc="Fast scan timing for internal networks.">
   Timing Template T4 (Fast)
 </label>
 
 <hr>
-<hr>
+
 <h2>Firewall / IDS Evasion</h2>
 
 <label>
   <input type="checkbox"
          data-flag="-f"
-         data-desc="Fragments packets to evade basic packet inspection firewalls."
-         data-role="redteam">
+         data-desc="Fragments packets to evade basic firewalls.">
   Fragment Packets (-f)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="--source-port 53"
-         data-desc="Uses source port 53 to bypass poorly configured firewall rules."
-         data-role="redteam">
+         data-desc="Uses source port 53 to bypass firewalls.">
   Source Port 53 Bypass
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="-D RND:5"
-         data-desc="Uses decoy IP addresses to obscure the true source of the scan."
-         data-role="redteam">
+         data-desc="Uses decoy IPs to obscure scan origin.">
   Decoy Scan (-D)
 </label>
 
 <hr>
-<hr>
+
 <h2>Output & Reporting</h2>
 
 <label>
   <input type="checkbox"
          data-flag="-oN scan.txt"
-         data-desc="Outputs scan results in normal format to a text file."
-         data-role="">
+         data-desc="Outputs results to a text file.">
   Normal Output (-oN)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="-oX scan.xml"
-         data-desc="Outputs scan results in XML format for import into other tools."
-         data-role="">
+         data-desc="Outputs results in XML format.">
   XML Output (-oX)
 </label>
 
 <label>
   <input type="checkbox"
          data-flag="--open"
-         data-desc="Displays only open ports, reducing noise in scan results."
-         data-role="soc,pentest">
+         data-desc="Displays only open ports.">
   Show Only Open Ports
 </label>
+
 </div>
 
 <hr>
+
 <p id="warning" style="color:red; font-weight:bold;"></p>
 
 <button id="generate" disabled>Generate Nmap Command</button>
 
-
 <h3>Generated Command</h3>
 <pre id="output"></pre>
+
+<!-- ===============================
+     RISK LEVEL DISPLAY
+     =============================== -->
+<div id="riskBox" class="risk-box" style="display:none;">
+  <strong>Scan Risk Level:</strong>
+  <span id="riskLevel"></span>
+</div>
+
+<!-- ===============================
+     FLAG KNOWLEDGE PANEL
+     =============================== -->
+<div id="flagInsight" style="display:none;">
+  <h3>Flag Insight</h3>
+  <p id="flagInsightText"></p>
+</div>
 
 <button id="copyCommand" disabled>📋 Copy Command</button>
 <span id="copyStatus" style="margin-left:10px;"></span>

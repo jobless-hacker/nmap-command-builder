@@ -130,3 +130,72 @@ button:disabled {
   cursor: not-allowed;
   box-shadow: none;
 }
+.disclaimer {
+  background: #2b0000;
+  color: #ffdada;
+  border: 1px solid #ff4d4d;
+  padding: 12px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+.disclaimer input {
+  margin-right: 6px;
+}
+.risk-box {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.risk-low {
+  background: #0f2e1b;
+  color: #7CFFB2;
+}
+
+.risk-medium {
+  background: #332b00;
+  color: #ffe27a;
+}
+
+.risk-high {
+  background: #3a0f0f;
+  color: #ff8a8a;
+}
+#manualSection[aria-hidden="true"] {
+  display: none !important;
+}
+/* ===============================
+   FORCE MANUAL MODE VISIBILITY CONTROL
+   =============================== */
+
+#manualSection.hidden {
+  display: none !important;
+}
+#recommendationBox {
+  background: #020617;
+  border-left: 4px solid #22d3ee;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 15px;
+}
+
+#recommendationBox ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+
+#recommendationBox li {
+  margin-bottom: 6px;
+  color: #e5e7eb;
+}
+.mentor-box {
+  background: #020617;
+  border-left: 4px solid #38bdf8;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 6px;
+  color: #e5e7eb;
+}
